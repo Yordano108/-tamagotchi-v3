@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet" />
+    <link rel="shortcut icon" href="./img/gold-cute-cartoon-stars-emoji-17635.svg" type="image/x-icon" />
+    <link rel="shortcut icon" href="./Lumi/img/gold-cute-cartoon-stars-emoji-17635.svg" type="image/x-icon">
+    <title>¡Tamagotchi!</title>
+    <style type="text/tailwindcss">
+        @import "tailwindcss";
+        @theme {
+            --font-sans: "Pixelify Sans", system-ui, sans-serif;
+        }
+    
+        body { overflow-x: hidden; width: 100%; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+
+    
+        .js-btn:active, #nav-prev:active, #nav-next:active, #btn-seleccionar:active {
+            transform: scale(1.1) !important;
+        }
+        
+        .btn-disabled {
+            opacity: 0.25 !important;
+            cursor: not-allowed !important;
+            filter: grayscale(100%);
+            pointer-events: none; 
+        }
+    
+        @keyframes gradient-move {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    
+        .animate-gradient {
+            background-size: 200% 200%;
+            animation: gradient-move 8s ease infinite;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .animate-fade-in {
+            animation: fade-in 0.3s ease-out forwards;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-float {
+            animation: float 2.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body id="main-body"
+    class="bg-gradient-to-tr from-[#240081] via-[#140824] to-[#5b359e] animate-gradient flex items-center justify-center min-h-screen p-2 md:p-4 tracking-widest transition-all duration-500">
+
+    <div id="screen-seleccion" class="w-full max-w-[95vw] md:max-w-2xl flex flex-col items-center animate-fade-in">
+        <div class="text-center mb-6">
+            <h1 id="main-title"
+                class="text-5xl font-black uppercase filter drop-shadow-[0_0_15px_rgba(255,255,255,0.4)] mb-6 text-white">
+                SELECCIONA TU PERSONAJE</h1>
+            <p class="text-xs text-white/70">Elige la mascota que deseas cuidar</p>
+        </div>
+
+        <div class="flex items-center justify-between w-full gap-4">
+            <button id="nav-prev"
+                class="text-xl w-12 h-12 flex items-center justify-center rounded-xl cursor-pointer transition-all shrink-0 border shadow-md font-bold">◀</button>
+
+            <div id="gallery-card"
+                class="border-4 p-4 md:p-8 rounded-3xl w-full text-center flex flex-col items-center justify-between min-h-[420px] transition-all duration-300">
+                <h2 id="gallery-title" class="font-black text-xl md:text-2xl uppercase tracking-widest">Lumi</h2>
+
+                <div id="gallery-media" class="my-4 h-40 w-full flex items-center justify-center overflow-hidden">
+                </div>
+
+                <p id="gallery-desc"
+                    class="text-[10px] md:text-xs leading-tight min-h-[48px] flex items-center justify-center px-2 opacity-80 font-medium">
+                </p>
+
+                <button id="btn-seleccionar"
+                    class="py-2.5 px-10 text-xs uppercase rounded-xl cursor-pointer font-black tracking-widest transition-all border shadow-sm">ELEGIR</button>
+            </div>
+
+            <button id="nav-next"
+                class="text-xl w-12 h-12 flex items-center justify-center rounded-xl cursor-pointer transition-all shrink-0 border shadow-md font-bold">▶</button>
+        </div>
+
+        <div class="flex flex-col items-center w-full mt-12 pb-4">
+            <footer class="text-center">
+                <p class="text-[10px] md:text-xs text-white/40 uppercase tracking-widest font-bold leading-relaxed">
+                    © 2026 Proyecto Tamagotchi - Creado por Yordano Gil C. con amor❤️
+                    <br>© Tayo Tayo creado por Joelle Moussi
+                    <br>© Minomi creado por Yolanda Fontanillas
+                </p>
+            </footer>
+        </div>
+    </div>
+
+    <div id="screen-juego" class="hidden w-full max-w-[95vw] md:max-w-5xl animate-fade-in">
+        <div id="wrapper-juego" class="border-4 p-4 md:p-8 rounded-3xl w-full transition-all duration-300">
+
+            <button id="btn-volver"
+                class="mb-4 text-[10px] md:text-xs font-bold uppercase border-b cursor-pointer pb-0.5 inline-block transition-all">
+                ⬅ Cambiar Mascota
+            </button>
+
+            <div class="flex flex-col md:flex-row gap-6 md:gap-8 items-center md:items-start">
+                <div class="w-full md:w-96 text-center flex flex-col items-center">
+                    <div id="contenedor-media-juego"
+                        class="w-full mb-4 flex items-center transition-all duration-300 cursor-pointer hover:scale-110 justify-center min-h-[140px] md:min-h-[180px]">
+                    </div>
+
+                    <div id="box-personalidad"
+                        class="p-3 border w-full rounded-xl transition-all duration-300 cursor-pointer hover:scale-110">
+                        <span id="personalidad"
+                            class="text-[10px] md:text-[11px] leading-tight text-left block break-words font-medium"></span>
+                    </div>
+                </div>
+
+                <div id="box-stats"
+                    class="w-full cursor-pointer flex-1 space-y-2 md:space-y-4 rounded-xl p-4 md:p-6 border-2">
+                    <div
+                        class="flex justify-between filter drop-shadow-[0_0_8px_#c3ffee]  hover:bg-[#c3ffee]/5 items-center border-b border-white/10 p-2 transition-all">
+                        <span class="font-black text-[10px] md:text-sm uppercase shrink-0">Felicidad:</span>
+                        <span id="felicidad"
+                            class="text-xs cursor-pointer md:text-xl text-right flex flex-wrap justify-end tracking-normal gap-0.5"></span>
+                    </div>
+                    <div
+                        class="flex justify-between filter drop-shadow-[0_0_8px_#c3ffee]  hover:bg-[#c3ffee]/5 items-center border-b border-white/10 p-2 transition-all">
+                        <span class="font-black text-[10px] md:text-sm uppercase shrink-0">Salud:</span>
+                        <span id="salud"
+                            class="text-xs md:text-xl text-right cursor-pointer flex flex-wrap justify-end tracking-normal gap-0.5"></span>
+                    </div>
+                    <div
+                        class="flex justify-between filter drop-shadow-[0_0_8px_#c3ffee]  hover:bg-[#c3ffee]/5 items-center border-b border-white/10 p-2 transition-all">
+                        <span class="font-black text-[10px] md:text-sm uppercase shrink-0">Limpieza:</span>
+                        <span id="limpieza"
+                            class="text-xs md:text-xl text-right flex cursor-pointer flex-wrap justify-end tracking-normal gap-0.5"></span>
+                    </div>
+                    <div
+                        class="flex justify-between filter drop-shadow-[0_0_8px_#c3ffee]  hover:bg-[#c3ffee]/5 items-center border-b border-white/10 p-2 transition-all">
+                        <span class="font-black text-[10px] md:text-sm uppercase shrink-0">Energía:</span>
+                        <span id="energia"
+                            class="text-xs md:text-xl text-right flex flex-wrap cursor-pointer justify-end tracking-normal gap-0.5"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:flex md:flex-row justify-between gap-2 md:gap-4 mt-6 md:mt-10">
+                <button data-action="duchar"
+                    class="js-btn py-3 md:flex-1 text-[10px] md:text-xs uppercase border font-bold rounded-xl transition-all duration-200">Duchar</button>
+                <button data-action="alimentar"
+                    class="js-btn py-3 md:flex-1 text-[10px] md:text-xs uppercase border font-bold rounded-xl transition-all duration-200">Alimentar</button>
+                <button data-action="jugar"
+                    class="js-btn py-3 md:flex-1 text-[10px] md:text-xs uppercase border font-bold rounded-xl transition-all duration-200">Jugar</button>
+                <button data-action="dormir"
+                    class="js-btn py-3 md:flex-1 text-[10px] md:text-xs uppercase border font-bold rounded-xl transition-all duration-200">Dormir</button>
+                <button data-action="reprender"
+                    class="js-btn py-3 md:flex-1 text-[10px] md:text-xs uppercase border font-bold rounded-xl transition-all duration-200">Reprender</button>
+                <button data-action="acariciar"
+                    class="js-btn py-3 md:flex-1 text-[10px] md:text-xs uppercase border font-bold rounded-xl transition-all duration-200">Acariciar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./tamagotchi.js"></script>
+    <script src="./datos.js"></script>
+    <script src="./app.js"></script>
+</body>
+
+</html>
